@@ -10,6 +10,7 @@ $current = $link->url('index');
 $isPortal = in_array($current, [
         $link->url('library.index'),
         $link->url('choreography.index'),
+        $link->url('material.index'),
 ]);
 ?>
 <!DOCTYPE html>
@@ -48,7 +49,7 @@ $isPortal = in_array($current, [
                 </li>
                 <!-- neskôr iba pre vedúcich, po pridaní prihlasovania a rolí -->
                 <li><a href="<?= $link->url('choreography.index') ?>"
-                            <?= $current === $link->url('choreography.index') ? 'aria-current="page"' : '' ?>>Správa
+                            <?= in_array($current, [$link->url('choreography.index'), $link->url('material.index')]) ? 'aria-current="page"' : '' ?>>Správa
                         choreografií</a></li>
             </ul>
         </nav>

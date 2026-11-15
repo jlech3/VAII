@@ -20,6 +20,16 @@ class Choreography extends Model
     protected ?int $duration_min = null;
     protected ?string $description = null;
 
+    /**
+     * Načíta všetky materiály, ktoré patria k tejto choreografii (vzťah 1:N).
+     *
+     * @return Material[] Materiály choreografie.
+     */
+    public function getMaterials(): array
+    {
+        return $this->getAllRelated(Material::class, 'choreography_id');
+    }
+
 
     public function getId(): ?int
     {
