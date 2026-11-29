@@ -15,4 +15,5 @@ CREATE TABLE choreographies
 INSERT INTO choreographies (name, author, duration_min, description)
 VALUES ('Padajú oriešky', 'Ján Kováč', 6, 'Tance a piesne z obcí v okolí Bánoviec.'),
        ('Chleba napiecť', 'Eva Nová', 5, 'Dievčenské spevy a tance.'),
-       ('Drapky', 'Ján Kováč', 4, 'Ľahký a hravý párový tanec.');
+       ('Drapky', 'Ján Kováč', 4, 'Ľahký a hravý párový tanec.'),
+       ('Zbojnícky', 'Eva Nová', 5, 'Mužský tanec s valaškami.');

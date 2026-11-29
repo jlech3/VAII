@@ -17,6 +17,11 @@
     box-sizing: border-box;
 }
 
+/* library.js skrýva prvky atribútom hidden, flex by ho inak prebil */
+[hidden] {
+    display: none !important;
+}
+
 main {
     flex: 1;
 }
@@ -299,7 +304,7 @@ h1 {
 }
 
 .file-type {
-    width: 40px;
+    width: 5rem;
     height: 40px;
     display: flex;
     align-items: center;
