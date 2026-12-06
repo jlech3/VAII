@@ -13,11 +13,21 @@ use Framework\Http\Responses\Response;
 class ChoreographyController extends BaseController
 {
     /**
-     * Všetky akcie sú zatiaľ prístupné každému, prihlasovanie príde neskôr.
+     * Zoznam choreografií vidí vedúci aj hlavný vedúci (vedúci cez neho spravuje materiály),
+     * choreografie pridáva, upravuje a maže iba hlavný vedúci.
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        if (!$this->user->isLoggedIn()) {
+            return false;
+        }
+
+        if ($action === 'index') {
+            return $this->user->hasRole('admin', 'leader');
+        }
+
+        // create, store, edit, update, delete
+        return $this->user->hasRole('admin');
     }
 
     /**

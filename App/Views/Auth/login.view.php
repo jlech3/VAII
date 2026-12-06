@@ -1,40 +1,30 @@
 <?php
-
 /** @var string|null $message */
 /** @var \Framework\Support\LinkGenerator $link */
-/** @var \Framework\Support\View $view */
-
-$view->setLayout('auth');
 ?>
 
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
-            <div class="card card-signin my-5">
-                <div class="card-body">
-                    <h5 class="card-title text-center">Username</h5>
-                    <div class="text-center text-danger mb-3">
-                        <?= e($message ?? null) ?>
-                    </div>
-                    <form class="form-signin" method="post" action="<?= $link->url("login") ?>">
-                        <div class="form-label-group mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input name="username" type="text" id="username" class="form-control" placeholder="Username"
-                                   required autofocus>
-                        </div>
+<div class="page">
+    <section class="auth-card">
 
-                        <div class="form-label-group mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input name="password" type="password" id="password" class="form-control"
-                                   placeholder="Password" required>
-                        </div>
-                        <div class="text-center">
-                            <button class="btn btn-primary" type="submit" name="submit">Log in
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+        <h1>Vitaj späť</h1>
+        <p>Prihlásenie pre členov súboru FS Drienovec.</p> <!-- upresnenie, komu je stránka určená -->
+
+        <?php if ($message !== null): ?>
+            <p class="form-error"><?= e($message) ?></p>
+        <?php endif; ?>
+
+        <form action="<?= $link->url('auth.login') ?>" method="post" class="form">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required autofocus>
+
+            <label for="password">Heslo</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn btn-primary">Prihlásiť sa</button>
+        </form>
+
+        <p class="auth-switch">
+            Ešte nie si členom? <a href="<?= $link->url('auth.register') ?>">Zaregistruj sa →</a>
+        </p>
+    </section>
 </div>

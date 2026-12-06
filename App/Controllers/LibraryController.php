@@ -9,9 +9,12 @@ use App\Models\Choreography;
 
 class LibraryController extends BaseController
 {
+    /**
+     * Knižnica je iba pre prihlásených (schválených) členov.
+     */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return $this->user->isLoggedIn();
     }
 
     /**

@@ -135,3 +135,19 @@ docker compose up -d
 ```
 
 Aplikácia je potom dostupná na [http://localhost/](http://localhost/).
+
+Pri prvom spustení sa databáza vytvorí z dumpu `docker/sql/vaiicko_db.sql` (tabuľky, prepojenia aj ukážkové dáta vrátane testovacích účtov). Ak už databáza existuje a treba ju vytvoriť nanovo z dumpu, v priečinku `docker` spusti `docker compose down -v` a potom `docker compose up -d` (príkaz `-v` zmaže aktuálne dáta v databáze). Pôvodné SQL skripty s komentármi sú v `docker/sql-zdroj/` iba na čítanie, Docker ich nespúšťa.
+
+## Testovacie účty
+
+Prihlásenie: tlačidlo **Pre členov / Prihlásiť sa** v hlavičke alebo [http://localhost/?c=auth&a=login](http://localhost/?c=auth&a=login). Prihlasovacie meno je e-mail.
+
+| E-mail | Heslo | Rola | Čo môže |
+|---|---|---|---|
+| admin@drienovec.test | `Admin123!` | hlavný vedúci (`admin`) | knižnica, správa choreografií (pridanie, úprava, zmazanie) aj materiálov |
+| veduci@drienovec.test | `Veduci123!` | vedúci hudby (`leader`) | knižnica, zoznam choreografií a správa materiálov |
+| clen@drienovec.test | `Clen123!` | člen tanečnej zložky (`member`) | knižnica |
+| cakatel@drienovec.test | `Cakatel123!` | čakateľ (`member`, stav `pending`) | neprihlási sa – žiadosť ešte nebola schválená |
+| novy.clen@drienovec.test | `Novy1234` | čakateľ z registrácie (`member`, stav `pending`) | neprihlási sa – žiadosť ešte nebola schválená |
+
+Heslá sú v databáze uložené iba ako hash (`password_hash`). Ide výhradne o testovacie údaje.

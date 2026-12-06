@@ -14,11 +14,11 @@ use Framework\Http\Responses\Response;
 class MaterialController extends BaseController
 {
     /**
-     * Všetky akcie sú zatiaľ prístupné každému, prihlasovanie príde neskôr.
+     * Materiály spravuje vedúci zložky alebo hlavný vedúci.
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return $this->user->isLoggedIn() && $this->user->hasRole('admin', 'leader');
     }
 
     /**

@@ -4,14 +4,12 @@
 /** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
 
-// Kým nie je prihlasovanie, portál určujeme podľa aktuálneho kontroléra.
-// Neskôr: $isPortal = $user->isLoggedIn();
+// adresa aktuálneho kontroléra, podľa nej zvýrazníme položku v menu
 $current = $link->url('index');
-$isPortal = in_array($current, [
-        $link->url('library.index'),
-        $link->url('choreography.index'),
-        $link->url('material.index'),
-]);
+// obsah hlavičky závisí od prihlásenia
+$isLoggedIn = $user->isLoggedIn();
+// vzhľad stránky závisí od stránky: úvod a prihlásenie/registrácia sú verejné (tmavá fotka)
+$isPublicPage = in_array($current, [$link->url('home.index'), $link->url('auth.index')]);
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -30,14 +28,14 @@ $isPortal = in_array($current, [
           href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700&display=swap">
     <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
 </head>
-<body class="<?= $isPortal ? 'portal' : 'public' ?>">
+<body class="<?= $isPublicPage ? 'public' : 'portal' ?>">
 <header class="site-header">
     <a class="brand" href="<?= $link->url('home.index') ?>">
         <img src="<?= $link->asset('images/logo.svg') ?>" alt="" width="48" height="48">
         <span>FS Drienovec</span>
     </a>
 
-    <?php if ($isPortal): ?>
+    <?php if ($isLoggedIn): ?>
         <span class="badge">Portál člena</span>
 
         <nav aria-label="Hlavná navigácia">
@@ -47,14 +45,19 @@ $isPortal = in_array($current, [
                 <li><a href="<?= $link->url('library.index') ?>"
                             <?= $current === $link->url('library.index') ? 'aria-current="page"' : '' ?>>Knižnica</a>
                 </li>
-                <!-- neskôr iba pre vedúcich, po pridaní prihlasovania a rolí -->
-                <li><a href="<?= $link->url('choreography.index') ?>"
-                            <?= in_array($current, [$link->url('choreography.index'), $link->url('material.index')]) ? 'aria-current="page"' : '' ?>>Správa
-                        choreografií</a></li>
+                <!-- správu vidí iba vedúci a hlavný vedúci; skutočná ochrana je v authorize() kontroléra -->
+                <?php if ($user->hasRole('admin', 'leader')): ?>
+                    <li><a href="<?= $link->url('choreography.index') ?>"
+                            <?= in_array($current, [$link->url('choreography.index'), $link->url('material.index')]) ? 'aria-current="page"' : '' ?>>Správa choreografií</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
 
-        <a class="user" href="#">Jakub Lech</a>
+        <!-- meno prihláseného a odhlásenie -->
+        <div class="header-actions">
+            <span class="user"><?= e($user->getName()) ?></span>
+            <a class="btn btn-outline" href="<?= $link->url('auth.logout') ?>">Odhlásiť sa</a>
+        </div>
     <?php else: ?>
         <nav aria-label="Hlavná navigácia">
             <ul>
@@ -67,14 +70,16 @@ $isPortal = in_array($current, [
         </nav>
 
         <div class="header-actions">
-            <!-- dočasne: prihlásenie ešte nie je, odkaz vedie do portálu -->
-            <a class="btn btn-outline" href="<?= $link->url('library.index') ?>">Prihlásiť sa</a>
-            <a class="btn btn-primary" href="#">Pridaj sa k nám</a>
+            <!-- štítok „Pre členov“ – fanúšik hneď vidí, že prihlásenie nie je pre neho -->
+            <a class="btn btn-outline btn-members" href="<?= $link->url('auth.login') ?>">
+                <span class="btn-label">Pre členov</span>Prihlásiť sa
+            </a>
+            <a class="btn btn-primary" href="<?= $link->url('auth.register') ?>">Pridaj sa k nám</a>
         </div>
     <?php endif; ?>
 </header>
 
-<?php if ($isPortal): ?>
+<?php if (!$isPublicPage): ?>
     <!-- v portáli je lem hneď pod navigáciou, na úvode je na konci úvodného bloku -->
     <div class="lem" aria-hidden="true"></div>
 <?php endif; ?>

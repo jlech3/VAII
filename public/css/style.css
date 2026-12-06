@@ -1,5 +1,5 @@
-/* AI (Claude): skopírované z html/css/style.css, cesty k obrázkom zmenené z ../img/ na ../images/ */
-/* AI (Claude): farby ako CSS premenné (prednáška 2, snímky 50–52) – hodnoty z dizajnu v CLAUDE.md */
+/* skopírované z html/css/style.css, cesty k obrázkom zmenené z ../img/ na ../images/ */
+/* farby ako CSS premenné (prednáška 2, snímky 50–52) – hodnoty z dizajnu v CLAUDE.md */
 :root {
     --color-bg: #F5F1EB; /* pozadie stránky */
     --color-text: #151105; /* bežný text */
@@ -43,12 +43,14 @@ h1 {
 
 .site-header {
     background-color: var(--color-dark);
+    color: var(--color-light); /* svetlý text v hlavičke aj mimo odkazov, napr. meno prihláseného */
     display: flex;
     align-items: center;
     gap: 2rem;
     padding: 1rem 2rem;
     position: sticky;
     top: 0;
+    z-index: 10; /* hlavička nad obsahom – karta s backdrop-filter by ju inak prekryla */
 }
 
 .site-header a {
@@ -79,6 +81,13 @@ h1 {
     border-radius: 6px;
     text-decoration: none;
 
+}
+
+/* <button> nededí písmo ani nemá kurzor ruky ako odkaz – zjednotíme ho s tlačidlami-odkazmi */
+button.btn {
+    font: inherit;
+    border: none;
+    cursor: pointer;
 }
 
 .btn-primary {
@@ -370,8 +379,136 @@ h1 {
 .form button {
     align-self: flex-start;
 }
+/* Prihlásenie a registrácia – „sklenená“ karta na tmavej fotke (návrh S3, S4) */
+.auth-card {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    color: var(--color-light);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+}
+
+.auth-ornament {
+    width: 12rem;
+}
+
+.auth-card h1 {
+    margin: 0.5rem 0;
+}
+
+.auth-card .form {
+    max-width: none;
+    text-align: left;
+}
+
+/* tmavé polia na tmavej karte */
+.auth-card .form input {
+    color: var(--color-light);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font: inherit;
+}
+
+/* tlačidlo cez celú šírku karty */
+.auth-card .form button {
+    align-self: stretch;
+    margin-top: 1rem;
+}
+
+.auth-switch a {
+    color: var(--color-light);
+}
+
+.form-error {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* tlačidlo prihlásenia s malým štítkom, aby fanúšik vedel, že je iba pre členov */
+.btn-members {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+}
+
+.btn-members .btn-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    padding-right: 0.6rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* registrácia – širšia karta, polia vedľa seba a výber zložky (návrh S3) */
+.auth-card-wide {
+    max-width: 40rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form small {
+    opacity: 0.7;
+}
+
+/* radio a checkbox nemajú dostať štýl textových polí */
+.auth-card .form input[type="radio"],
+.auth-card .form input[type="checkbox"] {
+    padding: 0;
+    accent-color: var(--color-accent);
+}
+
+.section-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    border: none;
+    padding: 0;
+    margin: 0.5rem 0;
+}
+
+.section-choice label {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* :has – zvýrazní kartu zložky, ktorej radio je zaškrtnuté (prednáška 2) */
+.section-choice label:has(input:checked) {
+    border-color: var(--color-accent);
+    background-color: rgba(221, 135, 134, 0.15);
+}
+
+.form-error li {
+    list-style: none;
+}
 
 @media (max-width: 768px) {
+
+    /* na mobile polia registrácie pod sebou */
+    .form-row, .section-choice {
+        grid-template-columns: 1fr;
+    }
+
 
     .cards {
         grid-template-columns: 1fr;
@@ -423,5 +560,7 @@ h1 {
         flex-wrap: wrap;
         justify-content: center;
     }
+
+
 
 }
